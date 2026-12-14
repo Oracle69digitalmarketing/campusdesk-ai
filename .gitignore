@@ -1,0 +1,21 @@
+.venv/
+venv/
+env/
+.env
+!.env.example
+*.pyc
+*.pyo
+__pycache__/
+*.pkl
+*.h5
+*.onnx
+*.pt
+*.joblib
+*.pickle
+.cache/
+*.log
+*.tmp
+*.temp
+/.git/
+# Preserve these (explicitly tracked)
+!.gitkeep
