@@ -1,0 +1,646 @@
+{
+  "validation": [
+    {
+      "sample_id": "DEADLINES_F01_EN",
+      "text": "When is the bursary application deadline?",
+      "intent": "deadlines",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.614604943897966,
+      "probabilities": {
+        "deadlines": 0.614604943897966,
+        "eligibility": 0.08697997482625627,
+        "fees": 0.19433840289573026,
+        "required_documents": 0.10407667838004725
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F01_PCM",
+      "text": "Wetin be the last day to submit bursary form?",
+      "intent": "deadlines",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.5089497182450267,
+      "probabilities": {
+        "deadlines": 0.5089497182450267,
+        "eligibility": 0.20317692848023364,
+        "fees": 0.1338659562012469,
+        "required_documents": 0.15400739707349273
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F08_EN",
+      "text": "How much penalty do I pay for late bursary submission?",
+      "intent": "deadlines",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.418996136013313,
+      "probabilities": {
+        "deadlines": 0.418996136013313,
+        "eligibility": 0.12457697344582318,
+        "fees": 0.31381348046030716,
+        "required_documents": 0.14261341008055683
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F08_PCM",
+      "text": "How much penalty I go pay if I late submit bursary form?",
+      "intent": "deadlines",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.4289378731339196,
+      "probabilities": {
+        "deadlines": 0.4289378731339196,
+        "eligibility": 0.1005423097550534,
+        "fees": 0.3233213288224969,
+        "required_documents": 0.14719848828853005
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F15_EN",
+      "text": "Is October 31 the final deadline for bursary applications?",
+      "intent": "deadlines",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.6287142709086508,
+      "probabilities": {
+        "deadlines": 0.6287142709086508,
+        "eligibility": 0.11934209525044868,
+        "fees": 0.13245696781762298,
+        "required_documents": 0.11948666602327745
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F15_PCM",
+      "text": "Na October 31 be final deadline for bursary application?",
+      "intent": "deadlines",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.5756100104674033,
+      "probabilities": {
+        "deadlines": 0.5756100104674033,
+        "eligibility": 0.12337579344748735,
+        "fees": 0.14814471006984894,
+        "required_documents": 0.15286948601526032
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F01_EN",
+      "text": "What is the minimum CGPA required for the bursary?",
+      "intent": "eligibility",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.5424412010235642,
+      "probabilities": {
+        "deadlines": 0.15772820696588086,
+        "eligibility": 0.5424412010235642,
+        "fees": 0.10949750835848872,
+        "required_documents": 0.1903330836520662
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F01_PCM",
+      "text": "Wetin be the minimum CGPA wey person need for bursary?",
+      "intent": "eligibility",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.49624466646012066,
+      "probabilities": {
+        "deadlines": 0.14868327591196592,
+        "eligibility": 0.49624466646012066,
+        "fees": 0.11947316629225481,
+        "required_documents": 0.23559889133565862
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F06_EN",
+      "text": "Has the CGPA requirement for bursary changed?",
+      "intent": "eligibility",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.7130513680263008,
+      "probabilities": {
+        "deadlines": 0.10009901600448134,
+        "eligibility": 0.7130513680263008,
+        "fees": 0.07322235458895032,
+        "required_documents": 0.11362726138026764
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F06_PCM",
+      "text": "Dem don change CGPA requirement for bursary?",
+      "intent": "eligibility",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.6967159572649441,
+      "probabilities": {
+        "deadlines": 0.09807585021341723,
+        "eligibility": 0.6967159572649441,
+        "fees": 0.07230857217191117,
+        "required_documents": 0.13289962034972755
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F02_EN",
+      "text": "Do I need to submit proof of enrolment?",
+      "intent": "required_documents",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.5091165880426325,
+      "probabilities": {
+        "deadlines": 0.1811447695727357,
+        "eligibility": 0.18446851458851346,
+        "fees": 0.12527012779611835,
+        "required_documents": 0.5091165880426325
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F02_PCM",
+      "text": "I need submit proof say I dey enrolled?",
+      "intent": "required_documents",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.4373103532286873,
+      "probabilities": {
+        "deadlines": 0.2514370058055624,
+        "eligibility": 0.1641235791533101,
+        "fees": 0.1471290618124403,
+        "required_documents": 0.4373103532286873
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F05_EN",
+      "text": "What is the document checklist for bursary applicants?",
+      "intent": "required_documents",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.37660944071358887,
+      "probabilities": {
+        "deadlines": 0.21790670688989125,
+        "eligibility": 0.2776970856378945,
+        "fees": 0.12778676675862544,
+        "required_documents": 0.37660944071358887
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F05_PCM",
+      "text": "Wetin dey inside document checklist for bursary applicants?",
+      "intent": "required_documents",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.373858986869635,
+      "probabilities": {
+        "deadlines": 0.19243407433451717,
+        "eligibility": 0.31056333566939714,
+        "fees": 0.12314360312645076,
+        "required_documents": 0.373858986869635
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F10_EN",
+      "text": "Where can I find the list of required bursary documents?",
+      "intent": "required_documents",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.44135115282584064,
+      "probabilities": {
+        "deadlines": 0.11960389737301741,
+        "eligibility": 0.23478787031895407,
+        "fees": 0.20425707948218796,
+        "required_documents": 0.44135115282584064
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F10_PCM",
+      "text": "Where I fit see list of documents wey dem need for bursary?",
+      "intent": "required_documents",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.5921372414669687,
+      "probabilities": {
+        "deadlines": 0.10456129458241523,
+        "eligibility": 0.18075141629393898,
+        "fees": 0.12255004765667714,
+        "required_documents": 0.5921372414669687
+      }
+    },
+    {
+      "sample_id": "FEES_F05_EN",
+      "text": "What is the refund policy for bursary-related fees?",
+      "intent": "fees",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.4258801486094632,
+      "probabilities": {
+        "deadlines": 0.2395311676061748,
+        "eligibility": 0.19256794023706741,
+        "fees": 0.4258801486094632,
+        "required_documents": 0.1420207435472945
+      }
+    },
+    {
+      "sample_id": "FEES_F05_PCM",
+      "text": "Wetin be refund policy for fees wey concern bursary?",
+      "intent": "fees",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.4004333094050269,
+      "probabilities": {
+        "deadlines": 0.2084329157550024,
+        "eligibility": 0.24944517292745153,
+        "fees": 0.4004333094050269,
+        "required_documents": 0.14168860191251917
+      }
+    },
+    {
+      "sample_id": "FEES_F12_EN",
+      "text": "Am I eligible for a tuition refund?",
+      "intent": "fees",
+      "language": "en",
+      "split": "validation",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.4014305891685243,
+      "probabilities": {
+        "deadlines": 0.11050048196998505,
+        "eligibility": 0.3420956151289377,
+        "fees": 0.4014305891685243,
+        "required_documents": 0.1459733137325529
+      }
+    },
+    {
+      "sample_id": "FEES_F12_PCM",
+      "text": "I qualify for tuition refund?",
+      "intent": "fees",
+      "language": "pcm",
+      "split": "validation",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.45400034187549126,
+      "probabilities": {
+        "deadlines": 0.10420780410060718,
+        "eligibility": 0.301659909530843,
+        "fees": 0.45400034187549126,
+        "required_documents": 0.14013194449305857
+      }
+    }
+  ],
+  "test": [
+    {
+      "sample_id": "DEADLINES_F03_EN",
+      "text": "Can I still apply after the deadline?",
+      "intent": "deadlines",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": false,
+      "confidence": 0.3309271735137862,
+      "probabilities": {
+        "deadlines": 0.21910507043991262,
+        "eligibility": 0.3309271735137862,
+        "fees": 0.28161506428481253,
+        "required_documents": 0.16835269176148865
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F03_PCM",
+      "text": "If deadline don pass, I fit still apply?",
+      "intent": "deadlines",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": false,
+      "confidence": 0.32638735941614005,
+      "probabilities": {
+        "deadlines": 0.26624258081522534,
+        "eligibility": 0.2228419828175475,
+        "fees": 0.32638735941614005,
+        "required_documents": 0.1845280769510871
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F13_EN",
+      "text": "What is the cut-off date for bursary submission?",
+      "intent": "deadlines",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.40075509946370186,
+      "probabilities": {
+        "deadlines": 0.40075509946370186,
+        "eligibility": 0.32037847003953396,
+        "fees": 0.12932422813343916,
+        "required_documents": 0.14954220236332502
+      }
+    },
+    {
+      "sample_id": "DEADLINES_F13_PCM",
+      "text": "Wetin be cut-off date for bursary submission?",
+      "intent": "deadlines",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "deadlines",
+      "correct": true,
+      "confidence": 0.3700814260569789,
+      "probabilities": {
+        "deadlines": 0.3700814260569789,
+        "eligibility": 0.34014620971965664,
+        "fees": 0.14642977811625,
+        "required_documents": 0.14334258610711445
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F03_EN",
+      "text": "Who can apply for the bursary?",
+      "intent": "eligibility",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.5116842130558451,
+      "probabilities": {
+        "deadlines": 0.18466085680577976,
+        "eligibility": 0.5116842130558451,
+        "fees": 0.11127780778742716,
+        "required_documents": 0.192377122350948
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F03_PCM",
+      "text": "Who fit apply for this bursary?",
+      "intent": "eligibility",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.5030017241601844,
+      "probabilities": {
+        "deadlines": 0.23219657183505327,
+        "eligibility": 0.5030017241601844,
+        "fees": 0.09980764540786571,
+        "required_documents": 0.16499405859689661
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F10_EN",
+      "text": "What conditions must I satisfy to qualify for bursary support?",
+      "intent": "eligibility",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.3950417879649127,
+      "probabilities": {
+        "deadlines": 0.1673801061809613,
+        "eligibility": 0.3950417879649127,
+        "fees": 0.12030267522471134,
+        "required_documents": 0.31727543062941466
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F10_PCM",
+      "text": "Which conditions I must meet before I qualify for bursary support?",
+      "intent": "eligibility",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "required_documents",
+      "correct": false,
+      "confidence": 0.38036023387505175,
+      "probabilities": {
+        "deadlines": 0.13604971495181492,
+        "eligibility": 0.3722638606612782,
+        "fees": 0.11132619051185512,
+        "required_documents": 0.38036023387505175
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F13_EN",
+      "text": "If I don't meet the CGPA requirement, can I still get the bursary?",
+      "intent": "eligibility",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.7514219184789,
+      "probabilities": {
+        "deadlines": 0.08088945887630818,
+        "eligibility": 0.7514219184789,
+        "fees": 0.08845701571268888,
+        "required_documents": 0.0792316069321031
+      }
+    },
+    {
+      "sample_id": "ELIGIBILITY_F13_PCM",
+      "text": "If I no reach CGPA requirement, I fit still collect bursary?",
+      "intent": "eligibility",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": true,
+      "confidence": 0.537022788224791,
+      "probabilities": {
+        "deadlines": 0.12976318746210044,
+        "eligibility": 0.537022788224791,
+        "fees": 0.15294371313529498,
+        "required_documents": 0.1802703111778136
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F06_EN",
+      "text": "Is parental consent required for first-year applicants?",
+      "intent": "required_documents",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.4928374011599702,
+      "probabilities": {
+        "deadlines": 0.11970044892889671,
+        "eligibility": 0.2625145158926931,
+        "fees": 0.12494763401844014,
+        "required_documents": 0.4928374011599702
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F06_PCM",
+      "text": "First-year applicants need parental consent?",
+      "intent": "required_documents",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "required_documents",
+      "correct": true,
+      "confidence": 0.5627120820471575,
+      "probabilities": {
+        "deadlines": 0.11313693448499262,
+        "eligibility": 0.21576151001886537,
+        "fees": 0.10838947344898454,
+        "required_documents": 0.5627120820471575
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F12_EN",
+      "text": "Are there different documents for first-year students?",
+      "intent": "required_documents",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": false,
+      "confidence": 0.448984342000697,
+      "probabilities": {
+        "deadlines": 0.09636574826050533,
+        "eligibility": 0.448984342000697,
+        "fees": 0.14183848558747084,
+        "required_documents": 0.31281142415132696
+      }
+    },
+    {
+      "sample_id": "REQUIRED_DOCUMENTS_F12_PCM",
+      "text": "First-year students get different documents to submit?",
+      "intent": "required_documents",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "eligibility",
+      "correct": false,
+      "confidence": 0.4175563766810936,
+      "probabilities": {
+        "deadlines": 0.11063492901291568,
+        "eligibility": 0.4175563766810936,
+        "fees": 0.12776632053569867,
+        "required_documents": 0.344042373770292
+      }
+    },
+    {
+      "sample_id": "FEES_F02_EN",
+      "text": "What are the payment methods for school fees?",
+      "intent": "fees",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.6303262726253972,
+      "probabilities": {
+        "deadlines": 0.10702751155948848,
+        "eligibility": 0.1482469806150533,
+        "fees": 0.6303262726253972,
+        "required_documents": 0.11439923520006104
+      }
+    },
+    {
+      "sample_id": "FEES_F02_PCM",
+      "text": "Wetin be the payment methods for school fees?",
+      "intent": "fees",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.6640552483566757,
+      "probabilities": {
+        "deadlines": 0.09177708782308579,
+        "eligibility": 0.1578431712733195,
+        "fees": 0.6640552483566757,
+        "required_documents": 0.08632449254691898
+      }
+    },
+    {
+      "sample_id": "FEES_F06_EN",
+      "text": "Who do I contact about fee payment issues?",
+      "intent": "fees",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.5861856599398263,
+      "probabilities": {
+        "deadlines": 0.10853104323298544,
+        "eligibility": 0.13905863504690763,
+        "fees": 0.5861856599398263,
+        "required_documents": 0.16622466178028072
+      }
+    },
+    {
+      "sample_id": "FEES_F06_PCM",
+      "text": "Who I go contact if I get problem with fee payment?",
+      "intent": "fees",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.4742291419009043,
+      "probabilities": {
+        "deadlines": 0.14727611407715643,
+        "eligibility": 0.21292765394280097,
+        "fees": 0.4742291419009043,
+        "required_documents": 0.16556709007913836
+      }
+    },
+    {
+      "sample_id": "FEES_F09_EN",
+      "text": "Can school fees be paid in installments?",
+      "intent": "fees",
+      "language": "en",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.5404984507601357,
+      "probabilities": {
+        "deadlines": 0.11561804065165979,
+        "eligibility": 0.1718434744479712,
+        "fees": 0.5404984507601357,
+        "required_documents": 0.17204003414023336
+      }
+    },
+    {
+      "sample_id": "FEES_F09_PCM",
+      "text": "Person fit pay school fees small small?",
+      "intent": "fees",
+      "language": "pcm",
+      "split": "test",
+      "predicted_intent": "fees",
+      "correct": true,
+      "confidence": 0.6171792647276572,
+      "probabilities": {
+        "deadlines": 0.1173898490593052,
+        "eligibility": 0.13567802014787717,
+        "fees": 0.6171792647276572,
+        "required_documents": 0.12975286606516048
+      }
+    }
+  ]
+}

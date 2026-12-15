@@ -1,0 +1,70 @@
+{
+  "validation": {
+    "labels": [
+      "deadlines",
+      "eligibility",
+      "required_documents",
+      "fees"
+    ],
+    "matrix": [
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "test": {
+    "labels": [
+      "deadlines",
+      "eligibility",
+      "required_documents",
+      "fees"
+    ],
+    "matrix": [
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6
+      ]
+    ]
+  }
+}
