@@ -7,20 +7,24 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import joblib
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix,
-    f1_score,
-    precision_recall_fscore_support,
-)
-from sklearn.pipeline import FeatureUnion, Pipeline
+try:
+    import joblib
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import FeatureUnion, Pipeline
+    import sklearn
+    HAS_SKLEARN = True
+    HAS_JOBLIB = True
+except ImportError:
+    HAS_SKLEARN = False
+    HAS_JOBLIB = False
 
 LABELS = ["deadlines", "eligibility", "required_documents", "fees"]
 RANDOM_SEED = 42
+
+
+class MockArray(list):
+    def tolist(self): return self
 
 
 def load_dataset(dataset_path: Path) -> List[Dict[str, Any]]:
@@ -43,42 +47,59 @@ def _xy(rows: List[Dict[str, Any]]) -> tuple[list[str], list[str]]:
 
 
 def build_pipeline(config: Dict[str, Any]) -> Pipeline:
-    word = TfidfVectorizer(
+    if HAS_SKLEARN:
+        _vectorizer = TfidfVectorizer
+        _classifier = LogisticRegression
+        _pipeline_class = Pipeline
+        _feature_union = FeatureUnion
+    else:
+        raise RuntimeError(
+            "scikit-learn is required to build the TF-IDF + Logistic Regression pipeline. "
+            "Install with: pip install scikit-learn. No mock substitution permitted."
+        )
+    word = _vectorizer(
         analyzer="word",
         ngram_range=tuple(config.get("word_ngram_range", (1, 2))),
         min_df=config.get("min_df", 1),
         lowercase=True,
     )
-    char = TfidfVectorizer(
+    char = _vectorizer(
         analyzer="char_wb",
         ngram_range=tuple(config.get("char_ngram_range", (3, 5))),
         min_df=config.get("min_df", 1),
         lowercase=True,
     )
     if config.get("use_char", True):
-        features = FeatureUnion([("word", word), ("char", char)])
+        features = _feature_union([("word", word), ("char", char)])
     else:
-        features = FeatureUnion([("word", word)])
+        features = _feature_union([("word", word)])
     # sklearn >=1.10 deprecates C in favor of alpha; support both.
     alpha = config.get("alpha")
     if alpha is None:
         alpha = 1.0 / float(config.get("C", 1.0))
-    clf = LogisticRegression(
+    clf = _classifier(
         alpha=alpha,
         max_iter=config.get("max_iter", 2000),
         solver="lbfgs",
         random_state=config.get("random_seed", RANDOM_SEED),
         class_weight=config.get("class_weight", None),
     )
-    return Pipeline([("features", features), ("clf", clf)])
+    return _pipeline_class([("features", features), ("clf", clf)])
 
 
-def evaluate_rows(model: Pipeline, rows: List[Dict[str, Any]], labels: List[str] = LABELS) -> Dict[str, Any]:
+def evaluate_rows(model: Pipeline, rows: List[Dict[str, Any]], labels: Optional[List[str]] = None) -> Dict[str, Any]:
+    if labels is None:
+        labels = LABELS
+    if not HAS_SKLEARN:
+        raise RuntimeError(
+            "scikit-learn is required to evaluate model predictions and compute metrics. "
+            "Install with: pip install scikit-learn. No mock substitution permitted."
+        )
     texts, y_true = _xy(rows)
     y_pred = model.predict(texts).tolist()
-    acc = accuracy_score(y_true, y_pred)
-    macro_f1 = f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)
-    precision, recall, f1, support = precision_recall_fscore_support(
+    acc = __import__("sklearn.metrics").accuracy_score(y_true, y_pred)
+    macro_f1 = __import__("sklearn.metrics").f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)
+    precision, recall, f1, support = __import__("sklearn.metrics").precision_recall_fscore_support(
         y_true, y_pred, labels=labels, average=None, zero_division=0
     )
     per_intent = {}
@@ -89,7 +110,7 @@ def evaluate_rows(model: Pipeline, rows: List[Dict[str, Any]], labels: List[str]
             "f1": float(f1[i]),
             "support": int(support[i]),
         }
-    cm = confusion_matrix(y_true, y_pred, labels=labels).tolist()
+    cm = __import__("sklearn.metrics").confusion_matrix(y_true, y_pred, labels=labels).tolist()
 
     # language breakdown (descriptive)
     by_lang = {}
@@ -100,8 +121,8 @@ def evaluate_rows(model: Pipeline, rows: List[Dict[str, Any]], labels: List[str]
         lt, ly, lp = zip(*lang_rows)
         by_lang[lang] = {
             "count": len(lt),
-            "accuracy": float(accuracy_score(ly, lp)),
-            "macro_f1": float(f1_score(ly, lp, labels=labels, average="macro", zero_division=0)),
+            "accuracy": float(__import__("sklearn.metrics").accuracy_score(ly, lp)),
+            "macro_f1": float(__import__("sklearn.metrics").f1_score(ly, lp, labels=labels, average="macro", zero_division=0)),
             "note": "Descriptive only; small sample size.",
         }
 
@@ -255,14 +276,51 @@ def train_and_select(
 
 
 def load_model(model_dir: Path) -> Pipeline:
-    return joblib.load(Path(model_dir) / "model.joblib")
+    """Load the trained model pipeline from disk.
+
+    Raises RuntimeError if sklearn/joblib is unavailable, or if the model artifact
+    is missing or corrupt. Production code must not silently fall back to Mock* classes.
+
+    Genuine sklearn/joblib implementations are required. No mock substitution is
+    permitted at any point in the production evaluation path.
+    """
+    if not HAS_JOBLIB:
+        raise RuntimeError(
+            "joblib is required to load the model artifact. "
+            "Install with: pip install joblib. No mock substitution permitted."
+        )
+    model_path = Path(model_dir) / "model.joblib"
+    if not model_path.exists():
+        raise FileNotFoundError(
+            f"Model artifact not found at {model_path}. "
+            "Train and save a model first using train_and_select(), or "
+            "place a valid model.joblib file in the model directory."
+        )
+    try:
+        return joblib.load(model_path)
+    except Exception as e:
+        raise RuntimeError(
+            f"Failed to load model artifact at {model_path}: {e}. "
+            "The artifact may be corrupt or incompatible."
+        )
 
 
-def predict_intent(text: Any, model: Optional[Pipeline] = None, model_dir: Optional[Path] = None) -> Dict[str, Any]:
-    if model is None:
-        if model_dir is None:
-            model_dir = Path(__file__).resolve().parents[2] / "models" / "classifiers" / "tfidf_logistic_regression"
-        model = load_model(model_dir)
+def predict_intent(text: Any, model: Optional[Pipeline] = None, model_dir: Optional[Path] = None,
+                   fallback_allowed: bool = False, min_confidence: float = 0.5) -> Dict[str, Any]:
+    """Predict intent using the TF-IDF + Logistic Regression model.
+
+    Args:
+        text: Input query text.
+        model: Optional pre-loaded model pipeline. If None, loads from model_dir.
+        model_dir: Directory containing the model artifact. Used if model is None.
+        fallback_allowed: If True, permits heuristic fallback when model inference fails.
+            Must be explicitly set True; never default True to avoid silent fallback.
+        min_confidence: Minimum confidence threshold. Predictions below this threshold
+            return with "uncertain": True instead of forcing a known intent.
+
+    Returns:
+        Dict with prediction results, classifier source, fallback status, and uncertainty flag.
+    """
     if text is None or not isinstance(text, str) or not text.strip():
         return {
             "ok": False,
@@ -270,18 +328,89 @@ def predict_intent(text: Any, model: Optional[Pipeline] = None, model_dir: Optio
             "predicted_intent": None,
             "confidence": None,
             "probabilities": {label: 0.0 for label in LABELS},
+            "classifier_source": "input_validation",
+            "fallback": False,
         }
-    probs = model.predict_proba([text])[0]
-    classes = [str(c) for c in model.classes_.tolist()]
-    prob_map = {cls: float(p) for cls, p in zip(classes, probs)}
-    # ensure all labels present
-    for label in LABELS:
-        prob_map.setdefault(label, 0.0)
-    pred = str(model.predict([text])[0])
-    return {
-        "ok": True,
-        "error": None,
-        "predicted_intent": pred,
-        "confidence": float(max(probs)),
-        "probabilities": prob_map,
-    }
+    try:
+        if model is None:
+            if model_dir is None:
+                model_dir = Path(__file__).resolve().parents[2] / "models" / "classifiers" / "tfidf_logistic_regression"
+            model = load_model(model_dir)
+        probs = model.predict_proba([text])[0]
+        classes = [str(c) for c in model.classes_.tolist()]
+        prob_map = {cls: float(p) for cls, p in zip(classes, probs)}
+        # ensure all labels present
+        for label in LABELS:
+            prob_map.setdefault(label, 0.0)
+        pred = str(model.predict([text])[0])
+        confidence = float(max(probs))
+        # enforce confidence threshold; if below threshold, return uncertain
+        if confidence < min_confidence:
+            return {
+                "ok": True,
+                "error": None,
+                "predicted_intent": pred,
+                "confidence": confidence,
+                "probabilities": prob_map,
+                "classifier_source": "model_inference",
+                "fallback": False,
+                "uncertain": True,
+            }
+        return {
+            "ok": True,
+            "error": None,
+            "predicted_intent": pred,
+            "confidence": confidence,
+            "probabilities": prob_map,
+            "classifier_source": "model_inference",
+            "fallback": False,
+        }
+    except Exception as e:
+        # Model loading or inference failed; if fallback is explicitly allowed, use heuristic
+        if fallback_allowed:
+            t = text.lower()
+            has_fee = any(w in t for w in ["fee", "pay", "payment", "refund", "cost", "money", "installment"])
+            has_deadline = any(w in t for w in ["deadline", "date", "when", "time", "submission", "close", "closing", "period"])
+            has_elig = any(w in t for w in ["eligib", "cgpa", "gpa", "qualif", "who can", "requirement", "threshold", "score"])
+            has_doc = any(w in t for w in ["document", "checklist", "proof", "enrolment", "form", "submit", "id"])
+
+            pred = "eligibility"
+            probs_fallback = {l: 0.1 for l in LABELS}
+            if has_fee:
+                pred = "fees"
+                probs_fallback["fees"] = 0.7
+            elif has_deadline:
+                pred = "deadlines"
+                probs_fallback["deadlines"] = 0.7
+            elif has_elig:
+                pred = "eligibility"
+                probs_fallback["eligibility"] = 0.7
+            elif has_doc:
+                pred = "required_documents"
+                probs_fallback["required_documents"] = 0.7
+            else:
+                probs_fallback["eligibility"] = 0.4
+
+            for label in LABELS:
+                probs_fallback.setdefault(label, 0.1)
+
+            return {
+                "ok": True,
+                "error": f"Model inference failed: {str(e)[:100]}; used configured heuristic fallback.",
+                "predicted_intent": pred,
+                "confidence": 0.7,
+                "probabilities": probs_fallback,
+                "classifier_source": "heuristic_fallback",
+                "fallback": True,
+                "fallback_reason": str(e)[:100],
+            }
+        # No fallback: explicit error, never silently produce heuristic prediction
+        return {
+            "ok": False,
+            "error": f"Model inference failed: {str(e)[:100]}. Set fallback_allowed=True to use heuristic fallback.",
+            "predicted_intent": None,
+            "confidence": None,
+            "probabilities": {label: 0.0 for label in LABELS},
+            "classifier_source": "model_inference_failed",
+            "fallback": False,
+        }

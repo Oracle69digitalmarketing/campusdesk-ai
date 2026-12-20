@@ -1,3 +1,16 @@
-python-dotenv
+# Core/runtime dependencies
 pydantic
-# Add other dependencies as needed
+pypdf
+scikit-learn
+joblib
+numpy
+python-dotenv
+
+# Testing
+pytest
+
+# Optional (Hugging Face training workflow only; not required for baseline/tests/UI)
+# torch
+# transformers
+# datasets
+# accelerate
